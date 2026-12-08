@@ -142,14 +142,14 @@ VAE는 확률 분포를 이용해 데이터 생성을 다룬 생성형 모형이
 
 **가정**
 
-관측한 데이터셋 $\mathbf{X} = \{\mathbf{x}\}_{i=1}^N \overset{iid}{\sim} V$ 에 대해 관측하지 않은 잠재 변수 $\mathbf{z}_i$ 가 조건부로 주어지는 생성 모형을 가정
+관측한 데이터셋 $$\mathbf{X} = \{\mathbf{x}\}_{i=1}^N \overset{iid}{\sim} V$$ 에 대해 관측하지 않은 잠재 변수 $\mathbf{z}_i$ 가 조건부로 주어지는 생성 모형을 가정
 
 
 **Notation**
 
-$\theta$ : 생성 분포를 결정하는 모수, 미지(unknown) $\rightarrow \: p_{\theta}$ : 확률적 디코더 (생성 모형)
+$\theta$ : 생성 분포를 결정하는 모수, 미지(unknown) $$\rightarrow \: p_{\theta}$$ : 확률적 디코더 (생성 모형)
 
-$\phi$ : 입력값에 대한 모수, 미지 $\rightarrow \: q_{\phi}$ : 확률적 인코더
+$\phi$ : 입력값에 대한 모수, 미지 $$\rightarrow \: q_{\phi}$$ : 확률적 인코더
 
 $p_{\theta}(\mathbf{z}_i)$ : 잠재변수 $\mathbf{z}_i$ 에 대한 사전분포
 

@@ -199,7 +199,7 @@ $p(\mathbf{x}^{(0)})$ : 모형 분포
 
 $r(\mathbf{x}^{(0)})$ : 2번째 분포 또는 제한된 양수 함수(bounded positive function)
 
-$\tilde{p}(\mathbf{x}^{(0)}) \propto p(\mathbf{x}^{(0)}) \: r(\mathbf{x}^{(0)})$ : 새로운 분포
+$$\tilde{p}(\mathbf{x}^{(0)}) \propto p(\mathbf{x}^{(0)}) \: r(\mathbf{x}^{(0)})$$ : 새로운 분포
 
 분포의 곱은 계산량이 많고 어렵지만, 각 과정에서 $r(\mathbf{x}^{(0)})$ 을 작은 섭동으로 간주하거나 정확하게 계산되기때문에 diffusion 모형은 직관적이다.
 
@@ -246,14 +246,14 @@ $$
 
 여기서 $\tilde{Z}_t (\mathbf{x}^{(t+1)})$ 은 정규화 상수이다. $\frac{r(\mathbf{x}^{(t)})}{r(\mathbf{x}^{(t+1)})}$ 은  $\; p(\mathbf{x}^{(t)} \vert \mathbf{x}^{(t+1)})$ 에 대한 섭동으로 간주된다. 이러한 작은 섭동은 정규분포의 평균에 영향은 미치지만 정규화 상수에는 영향이 없기때문에, 식 $(12)$ 와 $(13)$ 은 동치이다.
 
-#### 2.5.3. Appling $r \: (\mathbf{x}^{(t)})$
+#### 2.5.3. Appling $$r \: (\mathbf{x}^{(t)})$$
 ##### case 1 : $r(\mathbf{x}^{(t)})$ 가 충분히 부드러운 경우
 $r(\mathbf{x}^{(t)})$ 을 역과정 kernel인 $p(\mathbf{x}^{(t)} \vert \mathbf{x}^{(t+1)})$ 에 대한 작은 섭동으로 간주해 $\; \tilde{p}(\mathbf{x}^{(t)} \vert \mathbf{x}^{(t+1)})$ 과 $p(\mathbf{x}^{(t)} \vert \mathbf{x}^{(t+1)})$ 가 동일한 분포를 따르지만 정규분포 kernel에서는 동조(perturbed)된 평균을, 이항분포 kernel에서는 동조된 flip rate를 가지게 된다.
 
 ##### case 2 : $r(\mathbf{x}^{(t)})$ 가 닫힌 형태(closed form)로 정규분포나 이항분포와 곱해진 경우
 $r(\mathbf{x}^{(t)})$ 을 역과정 kernel $p(\mathbf{x}^{(t)} | \mathbf{x}^{(t+1)})$ 에 바로 곱할 수 있다. 이는 $r(\mathbf{x}^{(t)})$ 가 좌표축에 대한 부분집합의 delta 함수로 구성된 경우에 적용 가능하다.
 
-#### 2.5.4. Choosing $\: r \: (\mathbf{x}^{(t)})$
+#### 2.5.4. Choosing $$\: r \: (\mathbf{x}^{(t)})$$
 $r(\mathbf{x}^{(t)})$ 은 주로 diffusion 과정에서 천천히 변화하도록 정해져야한다. 본 논문에서는 상수가 되도록 다음과 같이 설정한다.
 
 $$

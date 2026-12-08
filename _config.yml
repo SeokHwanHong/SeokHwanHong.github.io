@@ -20,12 +20,12 @@ title                    : "Storage for Study"
 title_separator          : "|"
 subtitle                 : "Statistics, Mathematics, Computer Engineering, and Data Science"
 name                     : "SeokHwan Hong"
-description              : "oo"
+description              : "통계와 머신러닝에서 출발해 데이터 엔지니어링까지, 공부하고 만든 것을 정리하는 홍석환의 기술 노트입니다."
 url                      : "https://seokhwanhong.github.io"
 baseurl                  : # "/seokhwanhong.github.io"
 repository               : "SeokHwanHong/SeokHwanHong.github.io"
 teaser                   : "/assets/images/White background.jpg"
-logo                     : "/assets/images/White background.jpg"
+logo                     : "/assets/images/logo.svg"
 masthead_title           : # overrides the website title displayed in the masthead, use " " for no title
 breadcrumbs              : true # true, false (default)
 words_per_minute         : 200

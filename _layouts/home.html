@@ -41,7 +41,7 @@ layout: default
       </div>
       <div class="category-grid">
         {% for category in site.data.categories %}
-          {% assign category_posts = site.categories[category.name] %}
+          {% include category-posts.html name=category.name %}
           <a class="category-card{% if category.children %} category-card--featured{% endif %}" href="{{ '/categories/' | append: category.slug | append: '/' | relative_url }}">
             <span class="category-card__name">{{ category.name }}</span>
             <span class="category-card__description">{{ category.description }}</span>

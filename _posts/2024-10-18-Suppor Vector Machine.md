@@ -108,7 +108,7 @@ $K(x_i, x_j) = (x_i \cdot x_j + 1)^d$
 
 **3. Gaussian Radial Basis Function Kernel**
 
-$K(x_i, x_j) = \exp (-\gamma \: \Vert x_i - x_j \Vert^2 ) $
+$$K(x_i, x_j) = \exp (-\gamma \: \Vert x_i - x_j \Vert^2 )$$
 
 
 **4. Sigmoid Kernel**

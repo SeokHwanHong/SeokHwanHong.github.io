@@ -18,7 +18,10 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
+{% assign is_post = false %}
+{% if page.collection == 'posts' %}{% assign is_post = true %}{% endif %}
+
+<div id="main" role="main"{% if is_post %} class="main--post{% if page.toc %} main--post-toc{% endif %}"{% endif %}>
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>
@@ -40,13 +43,19 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
-        {% if page.toc %}
+        {% if page.toc and is_post == false %}
           <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
             <nav class="toc">
-              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</h4></header>
+              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: "목차" }}</h4></header>
               {% include toc.html sanitize=true html=content h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
             </nav>
           </aside>
+        {% endif %}
+        {% if is_post and page.toc %}
+          <details class="post-toc-mobile">
+            <summary>목차</summary>
+            {% include toc.html sanitize=true html=content h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
+          </details>
         {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
@@ -60,6 +69,8 @@ layout: default
         {% include page__date.html %}
       </footer>
 
+      {% if is_post and page.author_profile %}{% include post-author.html %}{% endif %}
+
       {% if page.share %}{% include social-share.html %}{% endif %}
 
       {% include post_pagination.html %}
@@ -69,6 +80,15 @@ layout: default
       {% include comments.html %}
     {% endif %}
   </article>
+
+  {% if is_post and page.toc %}
+    <aside class="post-toc{% if page.toc_sticky %} post-toc--sticky{% endif %}" aria-label="목차">
+      <nav class="toc">
+        <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'list-ul' }}" aria-hidden="true"></i> {{ page.toc_label | default: "목차" }}</h4></header>
+        {% include toc.html sanitize=true html=content h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
+      </nav>
+    </aside>
+  {% endif %}
 
   {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
   {% if page.id and page.related and site.related_posts.size > 0 %}

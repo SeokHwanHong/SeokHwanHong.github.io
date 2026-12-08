@@ -3,7 +3,7 @@ layout: default
 ---
 
 {% assign category_info = site.data.categories | where: "name", page.category | first %}
-{% assign category_posts = site.categories[page.category] %}
+{% include category-posts.html name=page.category %}
 {% if page.subcategory %}
   {% assign visible_posts = category_posts | where: "subcategory", page.subcategory %}
 {% else %}

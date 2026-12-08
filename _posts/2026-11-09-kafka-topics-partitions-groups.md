@@ -6,6 +6,8 @@ permalink: /sk-encore-de-2/kafka/kafka-topics-partitions-groups/
 categories:
   - "SK Encore DE 2기"
 subcategory: "수업 내용"
+extra_categories:
+  - "Data Engineering"
 author_profile: true
 toc: true
 toc_sticky: true

@@ -175,7 +175,7 @@ DMs 은 기존 생성모델들과의 차이점으로 순방향과 역방향의 �
 
 시간 단계 $t$ : 순방향 diffusion 동안 증가 및 역방향 diffusion 동안 0으로 전파, 유한한 $T$에 대해 $0 < t \le T$로 유한한 경우만 고려.
 
-$\mathcal{D}$ : 저해상도-고해상도 image pair set, $\mathcal{D} = \{ \mathbf{x}_i, \mathbf{y}_i \} _{i=1}^{N}$
+$\mathcal{D}$ : 저해상도-고해상도 image pair set, $$\mathcal{D} = \{ \mathbf{x}_i, \mathbf{y}_i \} _{i=1}^{N}$$
 
 확률 변수 $\mathbf{z}_t$ : 이미지와 corruption space 간 상태인 현재 상태, 이 때 순방향 $\mathbf{z}_t$ 와 역방향 $\mathbf{z}_t$ 사이에는 명확한 구분이 없다.
 
@@ -628,7 +628,7 @@ $$
 \end{split}
 $$
 
-여기서 $c \in \{ r, g, b\}$ 는 color channel, $$\sigma_{\mathbf{z}_0}^{c}, \mu_{\mathbf{z}_0}^{c} (\sigma_{\mathbf{x}}^{c} $$ 과 $$\mu_{\mathbf{x}}^{c})$$ 은 각각 예측 이미지 $$\mathbf{z}_0$$ 의 $c$ 번째 channel (또는 입력 이미지 $$ \mathbf{x} $$) 의 이미지와 분산이다.
+여기서 $$c \in \{ r, g, b\}$$ 는 color channel, $$\sigma_{\mathbf{z}_0}^{c}, \mu_{\mathbf{z}_0}^{c} (\sigma_{\mathbf{x}}^{c} $$ 과 $$\mu_{\mathbf{x}}^{c})$$ 은 각각 예측 이미지 $$\mathbf{z}_0$$ 의 $c$ 번째 channel (또는 입력 이미지 $$ \mathbf{x} $$) 의 이미지와 분산이다.
 
 
 ## 5. Diffusion-based Zero-shot SR

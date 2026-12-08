@@ -1,40 +1,71 @@
-{% case site.category_archive.type %}
-  {% when "liquid" %}
-    {% assign path_type = "#" %}
-  {% when "jekyll-archives" %}
-    {% assign path_type = nil %}
-{% endcase %}
-
-{% if page.collection != 'posts' %}
-  {% assign path_type = nil %}
-  {% assign crumb_path = '/' %}
-{% else %}
-  {% assign crumb_path = site.category_archive.path %}
-{% endif %}
-
-<nav class="breadcrumbs">
+{% comment %}
+  경로 표시: 글은 "홈 / 카테고리 / 하위 카테고리 / 글 제목",
+  일반 페이지는 주소 조각을 _data/categories.yml 이름으로 바꿔 보여 줍니다.
+{% endcomment %}
+{% assign sep = site.data.ui-text[site.locale].breadcrumb_separator | default: "/" %}
+{% assign position = 1 %}
+<nav class="breadcrumbs" aria-label="현재 위치">
   <ol itemscope itemtype="https://schema.org/BreadcrumbList">
-    {% assign crumbs = page.url | split: '/' %}
-    {% assign i = 1 %}
-    {% for crumb in crumbs offset: 1 %}
-      {% if forloop.first %}
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="{{ '/' | relative_url }}" itemprop="item"><span itemprop="name">{{ site.data.ui-text[site.locale].breadcrumb_home_label | default: "Home" }}</span></a>
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ '/' | relative_url }}" itemprop="item"><span itemprop="name">홈</span></a>
+      <meta itemprop="position" content="{{ position }}" />
+    </li>
+    <span class="sep">{{ sep }}</span>
 
-          <meta itemprop="position" content="{{ i }}" />
-        </li>
-        <span class="sep">{{ site.data.ui-text[site.locale].breadcrumb_separator | default: "/" }}</span>
-      {% endif %}
-      {% if forloop.last %}
-        <li class="current"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>{{ page.title }}</li>
-      {% else %}
-        {% assign i = i | plus: 1 %}
+    {% if page.collection == 'posts' %}
+      {% assign primary_name = page.categories | first %}
+      {% assign primary = site.data.categories | where: "name", primary_name | first %}
+      {% if primary %}
+        {% assign position = position | plus: 1 %}
+        {% capture primary_url %}/categories/{{ primary.slug }}/{% endcapture %}
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="{{ crumb | downcase | replace: '%20', '-' | prepend: path_type | prepend: crumb_path | relative_url }}" itemprop="item"><span itemprop="name">{{ crumb | url_decode | replace: '-', ' ' | capitalize }}</span></a>
-          <meta itemprop="position" content="{{ i }}" />
+          <a href="{{ primary_url | relative_url }}" itemprop="item"><span itemprop="name">{{ primary.name }}</span></a>
+          <meta itemprop="position" content="{{ position }}" />
         </li>
-        <span class="sep">{{ site.data.ui-text[site.locale].breadcrumb_separator | default: "/" }}</span>
+        <span class="sep">{{ sep }}</span>
+        {% if page.subcategory and primary.children %}
+          {% assign child = primary.children | where: "name", page.subcategory | first %}
+          {% if child %}
+            {% assign position = position | plus: 1 %}
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+              <a href="{{ primary_url | append: child.slug | append: '/' | relative_url }}" itemprop="item"><span itemprop="name">{{ child.name }}</span></a>
+              <meta itemprop="position" content="{{ position }}" />
+            </li>
+            <span class="sep">{{ sep }}</span>
+          {% endif %}
+        {% endif %}
       {% endif %}
-    {% endfor %}
+    {% else %}
+      {% assign crumbs = page.url | split: '/' %}
+      {% assign crumb_path = '/' %}
+      {% for crumb in crumbs offset: 1 %}
+        {% if forloop.last %}{% break %}{% endif %}
+        {% assign crumb_path = crumb_path | append: crumb | append: '/' %}
+        {% assign label = nil %}
+        {% case crumb %}
+          {% when 'categories' %}{% assign label = '카테고리' %}
+          {% when 'projects' %}{% assign label = '프로젝트' %}
+          {% when 'tags' %}{% assign label = '태그' %}
+          {% when 'about' %}{% assign label = '소개' %}
+        {% endcase %}
+        {% unless label %}
+          {% for category in site.data.categories %}
+            {% if category.slug == crumb %}{% assign label = category.name %}{% endif %}
+            {% for child in category.children %}
+              {% if child.slug == crumb %}{% assign label = child.name %}{% endif %}
+            {% endfor %}
+          {% endfor %}
+        {% endunless %}
+        {% unless label %}{% assign label = crumb | url_decode | replace: '-', ' ' | capitalize %}{% endunless %}
+        {% assign position = position | plus: 1 %}
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{{ crumb_path | relative_url }}" itemprop="item"><span itemprop="name">{{ label }}</span></a>
+          <meta itemprop="position" content="{{ position }}" />
+        </li>
+        <span class="sep">{{ sep }}</span>
+      {% endfor %}
+    {% endif %}
+
+    <li class="current"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>{{ page.title }}</li>
   </ol>
 </nav>
