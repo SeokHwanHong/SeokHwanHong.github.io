@@ -4,7 +4,8 @@ title: "Ticket Guard: 티켓 예매 이상행위 탐지를 위한 데이터 파�
 date: 2026-12-08 22:00:00 +0900
 permalink: /projects/ticket-guard/
 categories:
-  - "Data Engineering"
+  - "SK Encore DE 2기"
+subcategory: "프로젝트"
 author_profile: false
 toc: true
 toc_sticky: true
