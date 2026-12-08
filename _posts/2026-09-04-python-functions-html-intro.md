@@ -24,7 +24,8 @@ toc_sticky: true
 
 
 ### for 문
-```
+
+```python
 # c언어 for문: for(from;to;step){}
 # Python for문: for 변수 in 인:
  
@@ -47,7 +48,8 @@ print()
 ```
 
 ### list comprehension
-```
+
+```python
 # for 문이 자료구조 내에서 구성
 
 ls = []
@@ -92,7 +94,8 @@ for i in range(10):
 ```
 
 ### 함수
-```
+
+```python
 #1. 매개값(인수, 인자) 등이 없는 경우
 def pp():
     print("hello")
@@ -111,7 +114,8 @@ add(3,5)
 ```
 
 ### 재귀 함수
-```
+
+```python
 def f(n):
     if n == 1:
         return 1
@@ -121,7 +125,8 @@ print(f(5))
 ```
 
 ### map 함수
-```
+
+```python
 def po(x):
     return x ** 2
 
@@ -136,13 +141,15 @@ print(p_num)
 
 
 ### html
-정적인 언어, 움직이는게 없음 -> 계산, 연산 등이 없음
-java - html: Spring / Python - html: Django
-java script: java 와 다른 script 언어, python 과 유사
-주로 다른 언어들과 같이 사용
+
+- 정적인 언어, 움직이는게 없음 -> 계산, 연산 등이 없음
+- java - html: Spring / Python - html: Django
+- java script: java 와 다른 script 언어, python 과 유사
+- 주로 다른 언어들과 같이 사용
 
 ### html 예문1
-```
+
+```html
 <!DOCTYPE html>
 <html lang="en"> <!-- 언어 = 영어(en)--> 
 <head>
@@ -158,21 +165,23 @@ Hello!
 <!-- html 연결은 edge가 좋음. y? 가벼워서 -->
 ```
 
-html 연결은 edge가 좋음. y? 가벼워서
-웹페이지 상에서 F12를 눌러서 console 창을 눌러 실제 진행상황 확인 가능 
-쿠키 or 캐시: 웹페이지 상의 로그 등, 기존 캐시나 쿠키가 남아 업데이트가 안되는 경우가 존재
-새로고침 버튼 우클릭 -> 캐시 비우기 및 강한 새로고침으로 확인 가능 
-jQuery가 아닌 이상 개행 등이 난해 -> script 내에서 "<br>" 등으로 이용
+- html 연결은 edge가 좋음. y? 가벼워서
+- 웹페이지 상에서 F12를 눌러서 console 창을 눌러 실제 진행상황 확인 가능
+- 쿠키 or 캐시: 웹페이지 상의 로그 등, 기존 캐시나 쿠키가 남아 업데이트가 안되는 경우가 존재
+- 새로고침 버튼 우클릭 -> 캐시 비우기 및 강한 새로고침으로 확인 가능
+- jQuery가 아닌 이상 개행 등이 난해 -> script 내에서 `"<br>"` 등으로 이용
 
 
 ### html 변수 종류
+
 1. var: 가변형
 2. let: 부분 가변형 
 3. const: 불변형
 
 
 ### html 예문2
-```
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,7 +208,8 @@ jQuery가 아닌 이상 개행 등이 난해 -> script 내에서 "<br>" 등으�
 
 
 ### html로 가위바위보 페이지 만들기1
-```
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -245,11 +255,12 @@ jQuery가 아닌 이상 개행 등이 난해 -> script 내에서 "<br>" 등으�
 ```
 
 ### css
+
 Cascading Style Sheet, 웹페이지의 디자인과 레이아웃을 꾸미는 스타일 시트 언어
 
 ### html로 가위바위보 페이지 만들기2
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -310,7 +321,7 @@ color: 또는 background-color: 등으로 사용
 
 ### 키오스크 메뉴판 만들기
 
-```
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>

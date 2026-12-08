@@ -1,0 +1,12 @@
+{% comment %}
+  Sets `category_posts` for a category name: posts whose primary category is
+  include.name, plus posts that list it under `extra_categories`, newest first.
+{% endcomment %}
+{% assign cp_name = include.name %}
+{% assign cp_primary = site.categories[cp_name] %}
+{% assign cp_extra = site.posts | where_exp: "p", "p.extra_categories contains cp_name" %}
+{% if cp_primary %}
+  {% assign category_posts = cp_primary | concat: cp_extra | uniq | sort: "date" | reverse %}
+{% else %}
+  {% assign category_posts = cp_extra %}
+{% endif %}

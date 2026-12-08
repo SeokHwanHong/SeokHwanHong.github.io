@@ -5,6 +5,13 @@ search: false
 
 @charset "utf-8";
 
+// Pretendard (loaded in _includes/head/custom.html) for body, headings and UI text
+$pretendard: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+$sans-serif: $pretendard;
+$sans-serif-narrow: $pretendard;
+$global-font-family: $pretendard;
+$header-font-family: $pretendard;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 @import "custom";

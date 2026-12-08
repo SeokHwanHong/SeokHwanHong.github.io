@@ -1,7 +1,7 @@
 ---
-title: "Tag"
+title: "태그"
 layout: tags
 permalink: /tags/
-author_proffile: true
+author_profile: true
 sidebar_main: true
 ---

@@ -12,8 +12,9 @@ toc_sticky: true
 ## 260908: Scraping & Crawling
 
 ### 인터넷 상에서 데이터 가져오기
-Crawling: HTML 구조를 이용해 인터넷 페이지 상의 데이터를 가져오는 것
-Selenium: 실제 사람인 것처럼 브라우저를 제어해 웹 페이지의 데이터를 가져오는 오픈소스 프레임워크
+
+- Crawling: HTML 구조를 이용해 인터넷 페이지 상의 데이터를 가져오는 것
+- Selenium: 실제 사람인 것처럼 브라우저를 제어해 웹 페이지의 데이터를 가져오는 오픈소스 프레임워크
 
 데이터를 짧은 시간에 과도하게 요청하면 로봇으로 인식되어 차단될 수 있으므로, 요청 간격과 사이트 정책을 지켜야 한다.
 
@@ -24,12 +25,12 @@ Selenium: 실제 사람인 것처럼 브라우저를 제어해 웹 페이지의 
 pip install requests beautifulsoup4 lxml pandas openpyxl
 ```
 
-pip: 패키지
-requests: https 요청 보내기
-beautifulsoup4: 파싱
-lxml: xml과 html 처리
-pandas: dataframe 구성
-openpyxl: excel 파일 읽기 및 저장
+- pip: 패키지
+- requests: https 요청 보내기
+- beautifulsoup4: 파싱
+- lxml: xml과 html 처리
+- pandas: dataframe 구성
+- openpyxl: excel 파일 읽기 및 저장
 
 ### Crawling 기본 코드
 

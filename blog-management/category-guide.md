@@ -6,6 +6,15 @@
 - Tag는 사용하지 않습니다.
 - 세부 기술명은 제목과 본문에서 설명하고, Category를 지나치게 세분화하지 않습니다.
 - Category의 이름, 설명과 표시 순서는 `_data/categories.yml`에서 관리합니다.
+- 다른 Category 목록에도 함께 보여야 하는 글은 `categories`를 늘리지 않고 `extra_categories`에 적습니다. 대표 Category와 주소는 그대로이고, 해당 Category 페이지와 글 수에만 포함됩니다.
+
+```yaml
+categories:
+  - "SK Encore DE 2기"
+subcategory: "수업 내용"
+extra_categories:
+  - "Data Engineering"
+```
 
 ## 상위 Category
 

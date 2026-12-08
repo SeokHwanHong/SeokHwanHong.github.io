@@ -21,22 +21,22 @@ toc_sticky: true
 ## 수업 기록
 
 ### Python 특징
+
 1. 확장성이 용이, Python 을 이용해 여러 작업 진행
 2. 직관적, 다른 언어에 비해 쉬움
 3. 객체지향언어
 
-### 
-visual studio code 의 우측 인터페이스 agent는 gemini 기반
-터미널: 코드를 실행시키 위한 포트
-콘솔: 뷰 포트
-powershell 은 window 기반이 아닌데 11부터 들어옴
-window: linux & dos 섞어서 씀
-확장에서 code runner 설치하면 여러 언어 및 에이전트 연동 용이
-파이썬 디버그는 F5
+- visual studio code 의 우측 인터페이스 agent는 gemini 기반
+- 터미널: 코드를 실행시키 위한 포트
+- 콘솔: 뷰 포트
+- powershell 은 window 기반이 아닌데 11부터 들어옴
+- window: linux & dos 섞어서 씀
+- 확장에서 code runner 설치하면 여러 언어 및 에이전트 연동 용이
+- 파이썬 디버그는 F5
 
 ### 예문
 
-```
+```python
 print("Hello, World!") # 강제 개행
 print('ok bye~~')
 print("가", end="") # 줄넘김 없이 출력
@@ -49,7 +49,8 @@ print('안녕\n하세요') # 문자 내 이스케이프 문자 삽입 가능
 ```
 
 ### 기본 연산
-```
+
+```python
 a = 5; b = '5'
 print(a + int(b)) # 정수로 변환
 print(str(a) + b) # 문자로 변환
@@ -68,7 +69,8 @@ print((3//2==1) + 2) # 3으로 반환
 ```
 
 ### 기본 연산 함수
-```
+
+```python
 print("최댓값: ", max(1,2,3,4))
 print("최솟값: "+ str(min(1,2,3,4)))
 print("절댓값: ", abs(-20))
@@ -91,7 +93,8 @@ print(randint(1,10))    # 1~10(이하) 사이의 정수
 ```
 
 ### print 형식
-```
+
+```python
 # 1. c언어 형식
 print("올해는 %d년 입니다." %2025)
 print("저의 장래희망은 %s 입니다." %"지구정복")
@@ -108,13 +111,15 @@ print(f"동물원에는 {동물1}과 {동물2}가 있습니다.")
 ```
 
 ### Python 자료형
+
 1. list: [], 배열과 유사, 순서가 존재, 가변형(mutable)
 2. tuple: (), 순서가 존재, 불변형(immutable)
 3. set(집합): {}, 순서 없음, 중복 허용 안됨 
 4. dictionary(사전): {키:값}
 
 ### list 예문
-```
+
+```python
 hobby = ["야구", "축구", 1234, True, print("Hello")]
 # print(hobby)
 # - 출력 결과
@@ -144,7 +149,8 @@ print(hobby)
 ```
 
 ### set, dict 예문
-```
+
+```python
 s1 = (1,3,2,5,4)
 print(s1) # 주소 번호 호출
 
@@ -170,7 +176,8 @@ print(s3)
 ```
 
 ### 형질변환
-```
+
+```python
 # 형질 변환
 a = 5
 print(type(a))
@@ -196,7 +203,8 @@ print(s1[1])    # list, tuple, set, dict 모두 주소 호출 방식은 동일
 ```
 
 ### dictionary 예문
-```
+
+```python
 pororo = {"주인공":["뽀로로", "펭귄"], "조연1":"크롱", "조연2":"에디", "악역":"루피"}
 
 print(pororo)
@@ -222,7 +230,8 @@ print(pokemon)
 ```
 
 ### Python 인덱싱
-```
+
+```python
 str = "가나다라마바사"
 print(str)
 print(str[3])
@@ -240,5 +249,6 @@ print(birthday[8:3:-1])
 ```
 
 ### 자료 구조
+
 1. Stack: 선입후출(First In Last Out, FILO), 데이터 적재(Push) & 데아터 반출(Pop)
 2. Queue: 선입선출(First In First Out, FIFO), 데이터 적재(Queue) & 데이터 반출(Dequeue)

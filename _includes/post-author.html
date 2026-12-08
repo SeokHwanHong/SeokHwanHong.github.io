@@ -1,0 +1,10 @@
+{% assign author = page.author | default: page.authors[0] | default: site.author %}
+{% assign author = site.data.authors[author] | default: author %}
+<aside class="post-author" aria-label="작성자">
+  {% if author.avatar %}<img class="post-author__avatar" src="{{ author.avatar | relative_url }}" alt="{{ author.name }}">{% endif %}
+  <div>
+    <p class="post-author__label">Written by</p>
+    <p class="post-author__name"><a href="{{ '/about/' | relative_url }}">{{ author.name }}</a></p>
+    {% if author.bio %}<p class="post-author__bio">{{ author.bio }}</p>{% endif %}
+  </div>
+</aside>
