@@ -44,30 +44,102 @@ toc_sticky: true
 
 ## 2. 전체 아키텍처
 
-예매 기록 한 건이 관리자 화면에 도착하기까지의 흐름은 다음과 같다.
+### 2.1 시스템 구성: 업무 처리와 분석을 분리하다
 
-```text
-예매 웹(브라우저·서버 이벤트)
-   └─▶ Kafka (ticketguard.events.v1)
-         ├─▶ Raw Consumer ─▶ MongoDB 원본 보관 (ticketguard_raw)
-         └─▶ Spark
-               ├─ ingest  : 정제·격리·이상 관측
-               ├─ flow    : 사용자 흐름·사전 모니터링
-               └─ network : 서버 요청 상태 집계
-                     └─▶ MongoDB 결과(버전·공개 포인터) ─▶ 관리자 대시보드
-```
+![Django 예매 웹이 Kafka 공통 토픽으로 이벤트를 발행하고, Raw Consumer와 Spark ingest·flow·network가 병렬로 소비해 MongoDB의 각 DB에 저장하는 전체 시스템 구조](/images/ticket-guard/system-architecture.png)
 
-> TODO: 아키텍처 다이어그램 이미지 추가 (`/images/ticket-guard/architecture.png`)
+시스템은 네 구간으로 나뉜다.
 
-핵심 설계는 **업무 처리, 원본 보관, 분석, 결과 조회, QA 채점을 역할별로 나누고, 같은 이벤트 식별자로 다시 연결하는 것**이다. 원본 보관(Raw Consumer)과 분석(Spark)은 같은 Kafka 토픽을 서로 독립된 소비자로 읽는다. 분석이 실패해도 원본은 남고, 원본이 늦게 적재돼도 분석은 원본과 대조하며 기다린다.
+| 구간 | 구성요소 | 하는 일 |
+| --- | --- | --- |
+| 01 웹 입력·상태 | Django 예매 웹, `ticketguard_web_state` | 로그인·대기열·보안문자·좌석 선택·예매 확정을 처리하고 업무 상태(계정, 예매, 재고, 세션, 정책, Outbox)를 저장한다. 브라우저·서버 이벤트를 만든다. |
+| 02 이벤트 전달 | Kafka `ticketguard.events.v1` | 모든 이벤트를 **하나의 공통 토픽**에 발행한다. |
+| 03 병렬 소비·처리 | Raw Consumer, Spark ingest·flow·network | 같은 토픽을 **서로 독립된 네 소비자**가 각자 읽는다. |
+| 04 결과 저장·조회 | `ticketguard_raw`, `ticketguard`, `ticketguard_flow`, 관리자 대시보드 | 원본, 정제·이상 관측, 사용자 흐름·네트워크 결과를 용도별 DB에 저장하고, 대시보드는 공개된 결과만 읽는다. |
 
-| 구성요소 | 역할 |
+이 구조의 핵심은 **예매 업무와 분석을 Kafka로 끊어 낸 것**이다. 예매 웹은 이벤트를 발행하는 데서 책임이 끝나고, Spark가 늦거나 실패해도 예매는 계속된다. 반대로 분석 쪽은 원본과 결과를 따로 저장하기 때문에, 분석 로직을 바꿔도 원본으로 다시 계산할 수 있다.
+
+공통 토픽 하나를 여러 소비자가 나눠 읽게 한 이유도 같다. 원본 보관, 정제, 사용자 흐름, 네트워크 집계는 처리 속도와 실패 양상이 다르다. 소비자 그룹을 나누면 한 경로가 밀리거나 재시작해도 다른 경로의 오프셋에는 영향이 없다.
+
+### 2.2 데이터 수집: 예매 7단계에서 무엇을 기록하나
+
+![로그인부터 예매 확정까지 7단계별 수집 데이터와 예외 처리, 공통 관측 식별자, Kafka 이후의 원본 적재·정제 분석 흐름을 정리한 그림](/images/ticket-guard/booking-event-flow.png)
+
+예매 흐름은 **로그인 → 공연 탐색 → 공연·회차 선택 → 대기열 → 보안문자 → 좌석·수량 선택 → 예매 확정**의 7단계다. 단계마다 정상 진행 이벤트(`queue_enter`, `captcha_wrong`, `seat_select`, `booking_confirm_success` 등)와 예외 사유(`NOT_OPEN`, `CAPTCHA_LIMIT`, `SEAT_SOLD`, `INSUFFICIENT_STOCK` 등)를 함께 남긴다.
+
+모든 단계에는 공통 관측 정보가 붙는다.
+
+| 공통 관측 | 필드 | 쓰임 |
+| --- | --- | --- |
+| 연결 식별자 | `eventId`, `userId`, `bookingAttemptId`, `pageInstanceId`, `showId`, `scheduleId` | 흩어진 기록을 같은 사용자·같은 예매 시도로 다시 묶는다. |
+| 시각·출처·결과 | `occurredAt`, `receivedAt`, 브라우저/서버 출처, 성공·실패·오류 코드 | 구간별 지연을 계산하고, 실패를 원인별로 구분한다. |
+| 기술 관측 | HTTP 요청·응답·상태 코드, 성능, 브라우저 오류 | 서버 오류와 업무상 거절(좌석 경쟁 등)을 구분한다. |
+
+**수집 단계에서 정답과 운영 데이터를 섞지 않았다.** QA의 정답표·봇 설정·실험 결과는 QA 전용 DB에만 두고, 운영 이벤트와 업무 DB에는 정답 라벨을 넣지 않는다. 시스템이 정답을 보고 판정하는 일을 구조적으로 막기 위해서다.
+
+> TODO: 수집 데이터 세부 명세 요약 (이벤트 종류 수, v1/v2 스키마 차이)
+
+### 2.3 Kafka–Spark 파이프라인: 병렬 소비와 공개 절차
+
+![웹 입력·이벤트 발행·Kafka·병렬 소비(Raw Consumer, Spark ingest, flow, network)·MongoDB 저장 공개·대시보드 조회의 다섯 구간과 원본 대조, 공개 포인터 교체, 실패 시 공개 보류를 표시한 데이터 파이프라인 도식](/images/ticket-guard/kafka-spark-pipeline.png)
+
+위 도식은 이벤트 한 건이 화면에 보이기까지 거치는 다섯 구간이다.
+
+1. **데이터 입력**: 업무 요청(`/api/action/`), 브라우저 관측(`/api/capture/`), 서버 관측이 들어온다.
+2. **이벤트 발행**: 발행기가 형식 검증과 민감값 정제를 하고, `eventId`로 중복·내용 충돌을 확인한다. 큰 이벤트는 청크로 나눠 비동기로 발행하고, 일부 서버 업무 이벤트는 Outbox를 거친다.
+3. **병렬 소비·처리**: 같은 토픽을 네 경로가 각자 소비한다.
+4. **MongoDB 저장·공개**: 경로마다 결과를 저장하고, 검증이 끝난 결과만 공개 상태로 바꾼다.
+5. **대시보드 조회**: 관리자 화면은 버전·계약·관측 상태를 확인한 뒤 렌더링한다.
+
+| 경로 | 입력 | 처리 | 저장 DB |
+| --- | --- | --- | --- |
+| A. Raw Consumer | Kafka | 종류별 분류, 원문·전송 위치 보존, 저장 확인 후 오프셋 커밋 | `ticketguard_raw` |
+| B. Spark ingest | Kafka 직접 | 정규화, 격리, 이상 판정, 이벤트 집계 | `ticketguard` |
+| C. Spark flow | Kafka + **원본 대조** | 사용자 흐름 재계산, 사전 모니터링 | `ticketguard_flow` |
+| D. Spark network | Kafka + **원본 대조** | 서버 요청·오류·지연 집계 | `ticketguard` |
+
+이 파이프라인에서 가장 신경 쓴 설계 원칙은 세 가지다.
+
+**① "완료"를 단계별로 구분했다.** `Kafka 발행 확인 ≠ 원본 적재 완료 ≠ 처리 완료 ≠ 지표 공개 ≠ 화면 조회 완료`. 웹이 202를 돌려줬다고 DB에 저장된 것이 아니고, DB에 결과가 있다고 화면에 보여도 되는 것도 아니다. 각 단계의 성공을 따로 기록해야 이벤트가 어디서 멈췄는지 추적할 수 있다.
+
+**② flow·network는 원본과 대조한다.** Kafka에서 읽은 메시지를 `source·topic·partition·offset`으로 원본 DB에서 다시 찾아 내용이 같은지 확인한다. 원본 적재가 Spark보다 늦을 수 있어서 기본 최대 10초까지 기다리고, 일치하지 않거나 청크가 덜 모이면 새 결과를 공개하지 않는다. ingest는 정제가 목적이라 원본 대조 없이 Kafka를 직접 읽는다.
+
+**③ 저장과 공개를 분리했다.** flow·network는 버전별 요약과 시계열을 다 쓴 뒤 **공개 포인터만 교체**한다. 사전 모니터링은 범위별 검증 결과를 하나의 버전으로 공개하고, 이상 관측은 범위별 집계를 갱신한 뒤 health를 확인한다. 실패하거나 관측되지 않은 값은 0으로 채우지 않는다.
+
+종단 간 exactly-once를 주장하지는 않는다. 대신 실패 구간마다 다른 장치를 뒀다. 발행은 `eventId` 중복 확인, 원본은 전송 위치 기준 멱등 저장, Spark는 체크포인트와 복구 상태 DB, 공개는 버전·포인터가 맡는다.
+
+> 도식은 2026-11-24 `db` 브랜치 기준이다. 이후 AWS 환경 튜닝에서 ingest·network 처리 주기를 1초로 줄였다 (3.4 참고).
+
+### 2.4 데이터 저장 구조: 7개 논리 DB
+
+![ticketguard_web_state, ticketguard, ticketguard_flow, ticketguard_pipeline_state, ticketguard_raw, ticketguard_qa, ticketguard_qa_archive 7개 논리 DB와 64개 컬렉션·뷰, 32개 컬렉션 관계를 표시한 컬렉션 관계도](/images/ticket-guard/mongodb-collections.png)
+
+MongoDB 하나 안에 **7개 논리 DB, 64개 컬렉션·뷰**를 용도별로 나눴다.
+
+| 논리 DB | 역할 | 대표 컬렉션 |
+| --- | --- | --- |
+| `ticketguard_web_state` | 예매 업무와 서버 정책 상태 | `booking_attempts`, `bookings`, `purchases`, `booking_inventory`, `outbox`, `web_sessions` |
+| `ticketguard_raw` | 원본 보관 | `behavior_events`, `booking_events`, `auth_events`, `http_events`, `raw_chunks`, `unclassified_events` |
+| `ticketguard` | 정제·격리·이상 관측·네트워크 결과 | `clean_events`, `quarantine_events`, `anomaly_*`, `network_versions`, `network_public` |
+| `ticketguard_flow` | 사용자 흐름·사전 모니터링 | `flow_versions`, `flow_series`, `flow_public`, `early_*` |
+| `ticketguard_pipeline_state` | 분석 작업의 처리·복구 상태 | `chunks`, `assembled`, `batches`, `guards`, `meta` |
+| `ticketguard_qa` | QA 시험과 채점 | `runs`, `answer_keys`, `bot_versions` |
+| `ticketguard_qa_archive` | (선택) 종료 시험 전달 | 승인된 시험 요약·판정 |
+
+나누는 기준은 **누가 쓰고 누가 읽는가**였다. 업무 DB는 예매 웹만 쓰고, 원본 DB는 Raw Consumer만 쓴다. 분석 결과 DB는 Spark가 쓰고 관리자 화면과 QA는 읽기 전용 계정으로만 읽는다. DB마다 계정과 권한을 따로 만들어 한 구성요소의 실수가 다른 데이터를 망가뜨리지 않게 했다.
+
+공개용 조회는 `flow_read_current`, `network_read_series` 같은 **뷰(VIEW)**로 만들었다. 대시보드는 공개 포인터를 직접 따라가지 않고, 공개된 버전과 조인된 뷰만 읽는다.
+
+### 2.5 실행 환경
+
+| 구분 | 구성 |
 | --- | --- |
-| 예매 웹 | 업무 처리, 서버 정책 적용, 브라우저·서버 이벤트 생성 |
-| Kafka | 공통 이벤트 전달과 소비 경로 분리 |
-| Raw Consumer | 원문·전송 위치 보관, 종류별 컬렉션 라우팅 |
-| Spark ingest / flow / network | 정제·격리·집계, 사용자 흐름, 네트워크 지표 |
-| 관리자 대시보드 | 공개된 지표와 탐지·조치 근거 조회 |
+| 서버 | AWS EC2 `t3.medium` 한 대(서울 리전), Docker Compose로 전체 컨테이너 실행 |
+| 외부 공개 | Nginx 게이트웨이만 공개, 관리자·QA 화면은 관리자 인증 후 연결 |
+| DB 접근 | MongoDB 포트 비공개, SSM Session Manager 포트 포워딩으로만 접속 |
+| 인프라 코드 | 콘솔로 만든 리소스 32개를 Terraform으로 import (팀원 설호현 담당) |
+
+> TODO: 컨테이너 구성(서비스 수, compose 파일 분리 기준)과 로컬·AWS 환경 차이
 
 ## 3. 내 담당 부분
 
@@ -88,7 +160,7 @@ toc_sticky: true
 - 웹 서버가 여러 대로 늘어나면 파일 DB와 쿠키 세션으로는 상태를 공유할 수 없다.
 - DB와 계정을 용도별로 나눠, QA는 시스템 결과를 **읽기만** 하고 관리자 화면은 공개된 결과만 보게 권한을 분리했다.
 
-> TODO: 통일 전후로 겪은 문제, 컬렉션 관계도 이미지
+> TODO: 통일 전후로 겪은 문제 (컬렉션 관계도는 2.4 참고)
 
 ### 3.2 이벤트 수집과 Kafka 전달
 
