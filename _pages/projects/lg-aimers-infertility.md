@@ -7,7 +7,7 @@ toc: true
 toc_sticky: true
 ---
 
-[GitHub에서 코드와 실험 근거 보기](https://github.com/SeokHwanHong/Projects/tree/main/lg-aimers-6-infertility)
+[GitHub에서 코드와 실험 근거 보기](https://github.com/SeokHwanHong/lg-aimers-6-infertility)
 
 LG Aimers 6기 온라인 해커톤에서 난임 시술 기록으로 임신 성공 여부를 예측했다. 팀 **뭉치네 밥버거**는 예선 상위 3%의 성적을 기록하고 오프라인 본선에 진출했다.
 
@@ -126,7 +126,7 @@ df_new['이식 범주 결합'] = (
 
 AutoGluon의 실제 호출은 `predictor.feature_importance(data=train_data)`다. 저장 출력은 5,000행과 5회의 shuffle 사용을 보고하지만, 학습에 전달했던 데이터를 사용했으므로 평가셋의 중요도라고 설명할 수 없다.
 
-[전체 산식·코드 위치·해석상 주의](https://github.com/SeokHwanHong/Projects/blob/main/lg-aimers-6-infertility/notes/feature-engineering.md)
+[전체 산식·코드 위치·해석상 주의](https://github.com/SeokHwanHong/lg-aimers-6-infertility/blob/main/notes/feature-engineering.md)
 
 ## 5. 성능 지표와 중요도로 후보를 검토한 과정
 
@@ -145,7 +145,7 @@ CatBoost와 LightGBM의 평가 코드에는 `KFold(n_splits=5, shuffle=True, ran
 
 별도 CatBoost 로그의 최고 AUC 약 0.723708은 다른 실험 기록이다.
 
-[분할·평가 데이터·실행 상태의 확인 한계](https://github.com/SeokHwanHong/Projects/blob/main/lg-aimers-6-infertility/notes/experiment-evidence.md)
+[분할·평가 데이터·실행 상태의 확인 한계](https://github.com/SeokHwanHong/lg-aimers-6-infertility/blob/main/notes/experiment-evidence.md)
 
 ## 6. 팀의 모델 비교와 최종 제출
 
@@ -211,11 +211,11 @@ ROC-AUC는 성공 사례를 실패 사례보다 높은 점수로 구분하는 �
 
 ## 코드와 근거 자료
 
-- [프로젝트 개요와 개인 역할](https://github.com/SeokHwanHong/Projects/tree/main/lg-aimers-6-infertility)
-- [파생변수 산식과 해석](https://github.com/SeokHwanHong/Projects/blob/main/lg-aimers-6-infertility/notes/feature-engineering.md)
-- [원본 코드 발췌](https://github.com/SeokHwanHong/Projects/blob/main/lg-aimers-6-infertility/src/feature-exploration-original.py)
-- [fold 점수와 중요도 저장 출력](https://github.com/SeokHwanHong/Projects/blob/main/lg-aimers-6-infertility/outputs/notebook-evidence.json)
-- [실험 조건·코드 문제·후속 확인](https://github.com/SeokHwanHong/Projects/blob/main/lg-aimers-6-infertility/notes/experiment-evidence.md)
+- [프로젝트 개요와 개인 역할](https://github.com/SeokHwanHong/lg-aimers-6-infertility)
+- [파생변수 산식과 해석](https://github.com/SeokHwanHong/lg-aimers-6-infertility/blob/main/notes/feature-engineering.md)
+- [원본 코드 발췌](https://github.com/SeokHwanHong/lg-aimers-6-infertility/blob/main/src/feature-exploration-original.py)
+- [fold 점수와 중요도 저장 출력](https://github.com/SeokHwanHong/lg-aimers-6-infertility/blob/main/outputs/notebook-evidence.json)
+- [실험 조건·코드 문제·후속 확인](https://github.com/SeokHwanHong/lg-aimers-6-infertility/blob/main/notes/experiment-evidence.md)
 
 
 ## 관련 참고자료

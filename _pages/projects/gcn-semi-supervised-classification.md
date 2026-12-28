@@ -8,7 +8,7 @@ toc_sticky: true
 use_math: true
 ---
 
-[GitHub 코드와 실행 안내](https://github.com/SeokHwanHong/Projects/tree/main/gcn-semi-supervised-classification)
+[GitHub 코드와 실행 안내](https://github.com/SeokHwanHong/gcn-semi-supervised-classification)
 
 GCN 논문을 리뷰하고 전파 규칙을 PyTorch로 구현해 Facebook 그래프에 적용했다. 페이지의 속성 대신 연결 구조에서 입력 특징을 만들고, 일부 라벨로 모델을 학습했다. **구조 특징 구성부터 GCN 구현, 학습 결과 확인까지 직접 수행한 과정**을 정리한다.
 
@@ -78,11 +78,11 @@ $$
 
 이번 학습은 전체 그래프 연결을 공유하는 transductive 설정이며, 제시한 정확도는 과거 검증 로그다. 학습·검증 정확도는 dropout과 가중치 갱신 시점의 조건이 다르다.
 
-자료를 대조하면서 표본 수의 기록 불일치와 t-SNE 범례의 라벨 순서 오류도 확인했다. 기존 t-SNE 그림은 본문에서 제외했으며, 그래프 ID·간선 구성과 추론 입력 복원에 대한 세부 점검 사항은 [GitHub의 확인 사항](https://github.com/SeokHwanHong/Projects/tree/main/gcn-semi-supervised-classification#한계와-후속-비교)에 모았다.
+자료를 대조하면서 표본 수의 기록 불일치와 t-SNE 범례의 라벨 순서 오류도 확인했다. 기존 t-SNE 그림은 본문에서 제외했으며, 그래프 ID·간선 구성과 추론 입력 복원에 대한 세부 점검 사항은 [GitHub의 확인 사항](https://github.com/SeokHwanHong/gcn-semi-supervised-classification#결과의-한계와-후속-비교)에 모았다.
 
 ## 코드와 참고자료
 
-- [학습·시각화 노트북과 실행 안내](https://github.com/SeokHwanHong/Projects/tree/main/gcn-semi-supervised-classification)
+- [학습·시각화 노트북과 실행 안내](https://github.com/SeokHwanHong/gcn-semi-supervised-classification)
 - [Kipf·Welling, GCN 논문](https://arxiv.org/abs/1609.02907)
 - [GEMSEC Facebook 데이터](https://snap.stanford.edu/data/gemsec-Facebook.html)
 

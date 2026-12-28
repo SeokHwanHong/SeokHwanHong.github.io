@@ -7,7 +7,7 @@ toc: true
 toc_sticky: true
 ---
 
-[GitHub 코드·실행 안내](https://github.com/SeokHwanHong/Projects/tree/main/inha-colorization-super-resolution)
+[GitHub 코드·실행 안내](https://github.com/SeokHwanHong/inha-colorization-super-resolution)
 
 2025 인하 인공지능 챌린지 대학원 부문에서 흑백 이미지와 자연어 설명을 함께 받아 색채 이미지를 생성한 프로젝트다. 팀명은 **5층**이며, 팀원은 이지호·고영호·박민수·홍석환이다. 팀은 **대학원 부문 우수상**을 수상했다.
 
@@ -135,7 +135,7 @@ SwinIR은 `upscale=2`, `window_size=8`, `embed_dim=180`으로 생성하며 `001_
 
 ## 7. 실행 안내와 참고 자료
 
-가중치 경로, 실행 명령, 제출 전 확인 사항은 [프로젝트 README](https://github.com/SeokHwanHong/Projects/tree/main/inha-colorization-super-resolution)에 정리했다. 현재 공개 코드는 준비된 색채화 이미지를 받아 초해상도와 제출 파일 생성까지 수행한다.
+가중치 경로, 실행 명령, 제출 전 확인 사항은 [프로젝트 README](https://github.com/SeokHwanHong/inha-colorization-super-resolution)에 정리했다. 현재 공개 코드는 준비된 색채화 이미지를 받아 초해상도와 제출 파일 생성까지 수행한다.
 
 공개 저장소에는 L-CAD와 나머지 두 복원 모델의 실행 코드가 없고 의존성 버전도 고정돼 있지 않다. 따라서 공개 코드의 존재만으로 전체 실행 성공이나 대회 당시 결과의 재현을 보장하지 않는다. 이번 수정에서도 학습·추론·성능 재평가를 수행하지 않았다.
 
