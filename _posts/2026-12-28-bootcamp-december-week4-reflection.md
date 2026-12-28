@@ -1,8 +1,8 @@
 ---
 layout: single
-title: "[SK네트웍스 Family 엔코아AI캠퍼스] AI 레디 데이터 엔지니어링 캠프 2기_12월 3주차 회고"
+title: "[SK네트웍스 Family 엔코아AI캠퍼스] AI 레디 데이터 엔지니어링 캠프 2기_12월 4주차 회고"
 date: 2026-12-28 12:00:00 +0900
-permalink: /sk-encore-de-2/december-week3-reflection/
+permalink: /sk-encore-de-2/december-week4-reflection/
 categories:
   - "SK Encore DE 2기"
 subcategory: "회고록"
@@ -13,7 +13,7 @@ toc_sticky: true
 
 **회고 기간: 2026.12.21 ~ 2026.12.25**
 
-이번 주에는 지난 3주 동안 배운 MLflow, FastAPI, Airflow, Evidently, Kubernetes를 4차 팀 프로젝트에 연결했다. 주제는 **HDFS 로그 이상 탐지 MLOps**다. 서버 로그를 블록 단위로 읽어 정상인지 이상인지 판정하고, 데이터의 성격이 달라지면 모델을 다시 학습하되 심사를 통과한 모델로만 교체한다. 5명이 파트를 나눴고 나는 **드리프트 감지와 재학습 데이터**를 맡았다. 제목의 주차는 부트캠프 제출 공지의 ‘12월 3주차’를 따른다.
+이번 주에는 지난 3주 동안 배운 MLflow, FastAPI, Airflow, Evidently, Kubernetes를 4차 팀 프로젝트에 연결했다. 주제는 **HDFS 로그 이상 탐지 MLOps**다. 서버 로그를 블록 단위로 읽어 정상인지 이상인지 판정하고, 데이터의 성격이 달라지면 모델을 다시 학습하되 심사를 통과한 모델로만 교체한다. 5명이 파트를 나눴고 나는 **드리프트 감지와 재학습 데이터**를 맡았다. 제목의 주차는 부트캠프 제출 공지의 ‘12월 4주차’를 따른다.
 
 ## 이번 주의 흐름
 
@@ -112,6 +112,6 @@ SELECT ... FROM p JOIN l USING (block_id)
 ## 관련 학습 기록
 
 - [팀 저장소: HDFS 로그 이상 탐지 MLOps](https://github.com/jobless-fish/mlo2_P4_connected)
-- [이전 회고: 12월 2주차 (Airflow·Evidently·Kubernetes)](/sk-encore-de-2/december-week2-reflection/)
-- [이전 회고: 12월 1주차 (MLflow·FastAPI 서빙)](/sk-encore-de-2/december-week1-reflection/)
+- [이전 회고: 12월 3주차 (Airflow·Evidently·Kubernetes)](/sk-encore-de-2/december-week3-reflection/)
+- [이전 회고: 12월 2주차 (MLflow·FastAPI 서빙)](/sk-encore-de-2/december-week2-reflection/)
 - [머신러닝 수업 정리 ③: Store Sales 매출 예측, 회귀 지표와 lag·누수](/sk-encore-de-2/ml/ml-store-sales-regression-lag/)
